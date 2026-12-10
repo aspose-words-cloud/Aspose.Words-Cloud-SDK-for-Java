@@ -439,6 +439,7 @@ public class JSON {
                 put("CommentsResponse, _", com.aspose.words.cloud.model.CommentsResponse.class);
                 put("CommentUpdate, _", com.aspose.words.cloud.model.CommentUpdate.class);
                 put("CompareData, _", com.aspose.words.cloud.model.CompareData.class);
+                put("CompareDocumentResponse, _", com.aspose.words.cloud.model.CompareDocumentResponse.class);
                 put("CompareOptions, _", com.aspose.words.cloud.model.CompareOptions.class);
                 put("CompressOptions, _", com.aspose.words.cloud.model.CompressOptions.class);
                 put("CompressResponse, _", com.aspose.words.cloud.model.CompressResponse.class);

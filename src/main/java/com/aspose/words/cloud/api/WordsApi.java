@@ -845,19 +845,19 @@ public class WordsApi implements EncryptorFactory {
     /**
      * Compares two documents.
      * @param request Request object
-     * @return DocumentResponse
+     * @return CompareDocumentResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @throws IOException If fail to serialize the request body object
      */
-    public DocumentResponse compareDocument(CompareDocumentRequest request) throws ApiException, MessagingException, IOException {
+    public CompareDocumentResponse compareDocument(CompareDocumentRequest request) throws ApiException, MessagingException, IOException {
         try {
-            ApiResponse< DocumentResponse > resp = compareDocumentWithHttpInfo(request);
+            ApiResponse< CompareDocumentResponse > resp = compareDocumentWithHttpInfo(request);
             return resp.getData();
         }
         catch (ApiException ex) {
             if (ex.getCode() == apiClient.getNotAuthCode()) {
                 apiClient.requestToken();
-                ApiResponse< DocumentResponse > resp = compareDocumentWithHttpInfo(request);
+                ApiResponse< CompareDocumentResponse > resp = compareDocumentWithHttpInfo(request);
                 return resp.getData();
             }
             throw ex;
@@ -867,11 +867,11 @@ public class WordsApi implements EncryptorFactory {
     /**
      * Compares two documents.
      * @param request Request object
-     * @return ApiResponse< DocumentResponse >;
+     * @return ApiResponse< CompareDocumentResponse >;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @throws IOException If fail to serialize the request body object
      */
-    private ApiResponse< DocumentResponse > compareDocumentWithHttpInfo(CompareDocumentRequest request) throws ApiException, MessagingException, IOException {
+    private ApiResponse< CompareDocumentResponse > compareDocumentWithHttpInfo(CompareDocumentRequest request) throws ApiException, MessagingException, IOException {
         com.squareup.okhttp.Call call = compareDocumentValidateBeforeCall(request, null, null);
         return apiClient.execute(call, request);
     }
@@ -884,7 +884,7 @@ public class WordsApi implements EncryptorFactory {
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
      * @throws IOException If fail to serialize the request body object
      */
-    public com.squareup.okhttp.Call compareDocumentAsync(CompareDocumentRequest request, final ApiCallback< DocumentResponse > callback) throws ApiException, MessagingException, IOException {
+    public com.squareup.okhttp.Call compareDocumentAsync(CompareDocumentRequest request, final ApiCallback< CompareDocumentResponse > callback) throws ApiException, MessagingException, IOException {
 
         ProgressResponseBody.ProgressListener progressListener = null;
         ProgressRequestBody.ProgressRequestListener progressRequestListener = null;

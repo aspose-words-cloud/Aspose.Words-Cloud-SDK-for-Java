@@ -353,7 +353,7 @@ public class CompareDocumentRequest implements RequestIfc {
      * @param response Response instance
      */
     @Override
-    public DocumentResponse deserializeResponse(ApiClient apiClient, Response response) throws ApiException, MessagingException, IOException {
-        return (DocumentResponse) apiClient.deserialize(response, DocumentResponse.class);
+    public CompareDocumentResponse deserializeResponse(ApiClient apiClient, Response response) throws ApiException, MessagingException, IOException {
+        return (CompareDocumentResponse) apiClient.deserialize(response, CompareDocumentResponse.class);
     }
 }
