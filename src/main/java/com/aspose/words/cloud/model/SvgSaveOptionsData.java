@@ -55,7 +55,8 @@ public class SvgSaveOptionsData extends FixedPageSaveOptionsData {
     public enum TextOutputModeEnum {
         USESVGFONTS("UseSvgFonts"),
         USETARGETMACHINEFONTS("UseTargetMachineFonts"),
-        USEPLACEDGLYPHS("UsePlacedGlyphs");
+        USEPLACEDGLYPHS("UsePlacedGlyphs"),
+        USEWEBFONTS("UseWebFonts");
 
         private String value;
 

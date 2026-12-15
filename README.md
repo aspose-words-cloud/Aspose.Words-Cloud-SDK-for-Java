@@ -463,7 +463,7 @@ Add this dependency to your project's POM:
     <dependency>
         <groupId>com.aspose</groupId>
         <artifactId>aspose-words-cloud</artifactId>
-        <version>26.11.0</version>
+        <version>26.12.0</version>
     </dependency>
 </dependencies>
 ```
