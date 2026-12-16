@@ -93,7 +93,7 @@ public class TestCompareDocument  extends TestCase
             null
         );
 
-        DocumentResponse result = TestInitializer.wordsApi.compareDocument(request);
+        CompareDocumentResponse result = TestInitializer.wordsApi.compareDocument(request);
         assertNotNull(result);
         assertNotNull(result.getDocument());
         assertEquals("TestCompareDocumentOut.doc", result.getDocument().getFileName());
@@ -212,7 +212,7 @@ public class TestCompareDocument  extends TestCase
             null
         );
 
-        DocumentResponse result = TestInitializer.wordsApi.compareDocument(request);
+        CompareDocumentResponse result = TestInitializer.wordsApi.compareDocument(request);
         assertNotNull(result);
         assertNotNull(result.getDocument());
         assertEquals("TestCompareDocumentOut.docx", result.getDocument().getFileName());

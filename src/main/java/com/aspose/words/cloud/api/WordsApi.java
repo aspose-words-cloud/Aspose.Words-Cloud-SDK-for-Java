@@ -845,19 +845,19 @@ public class WordsApi implements EncryptorFactory {
     /**
      * Compares two documents.
      * @param request Request object
-     * @return DocumentResponse
+     * @return CompareDocumentResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @throws IOException If fail to serialize the request body object
      */
-    public DocumentResponse compareDocument(CompareDocumentRequest request) throws ApiException, MessagingException, IOException {
+    public CompareDocumentResponse compareDocument(CompareDocumentRequest request) throws ApiException, MessagingException, IOException {
         try {
-            ApiResponse< DocumentResponse > resp = compareDocumentWithHttpInfo(request);
+            ApiResponse< CompareDocumentResponse > resp = compareDocumentWithHttpInfo(request);
             return resp.getData();
         }
         catch (ApiException ex) {
             if (ex.getCode() == apiClient.getNotAuthCode()) {
                 apiClient.requestToken();
-                ApiResponse< DocumentResponse > resp = compareDocumentWithHttpInfo(request);
+                ApiResponse< CompareDocumentResponse > resp = compareDocumentWithHttpInfo(request);
                 return resp.getData();
             }
             throw ex;
@@ -867,11 +867,11 @@ public class WordsApi implements EncryptorFactory {
     /**
      * Compares two documents.
      * @param request Request object
-     * @return ApiResponse< DocumentResponse >;
+     * @return ApiResponse< CompareDocumentResponse >;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @throws IOException If fail to serialize the request body object
      */
-    private ApiResponse< DocumentResponse > compareDocumentWithHttpInfo(CompareDocumentRequest request) throws ApiException, MessagingException, IOException {
+    private ApiResponse< CompareDocumentResponse > compareDocumentWithHttpInfo(CompareDocumentRequest request) throws ApiException, MessagingException, IOException {
         com.squareup.okhttp.Call call = compareDocumentValidateBeforeCall(request, null, null);
         return apiClient.execute(call, request);
     }
@@ -884,7 +884,7 @@ public class WordsApi implements EncryptorFactory {
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
      * @throws IOException If fail to serialize the request body object
      */
-    public com.squareup.okhttp.Call compareDocumentAsync(CompareDocumentRequest request, final ApiCallback< DocumentResponse > callback) throws ApiException, MessagingException, IOException {
+    public com.squareup.okhttp.Call compareDocumentAsync(CompareDocumentRequest request, final ApiCallback< CompareDocumentResponse > callback) throws ApiException, MessagingException, IOException {
 
         ProgressResponseBody.ProgressListener progressListener = null;
         ProgressRequestBody.ProgressRequestListener progressRequestListener = null;
@@ -16236,6 +16236,158 @@ public class WordsApi implements EncryptorFactory {
         }
 
         com.squareup.okhttp.Call call = insertDrawingObjectValidateBeforeCall(request, progressListener, progressRequestListener);
+        apiClient.executeAsync(call, request, callback);
+        return call;
+    }
+
+    @SuppressWarnings("rawtypes")
+    private com.squareup.okhttp.Call insertDrawingObjectByReferenceValidateBeforeCall(InsertDrawingObjectByReferenceRequest request, final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException, IOException {
+        return apiClient.buildCall(request.buildHttpRequest(apiClient, progressListener, progressRequestListener, true));
+    }
+
+    /**
+     * Inserts a new DrawingObject to the document node. The image is passed by reference:
+     * a storage path in the document folder or its subfolders, an HTTP(S) URL, or a request part.
+     * @param request Request object
+     * @return DrawingObjectResponse
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @throws IOException If fail to serialize the request body object
+     */
+    public DrawingObjectResponse insertDrawingObjectByReference(InsertDrawingObjectByReferenceRequest request) throws ApiException, MessagingException, IOException {
+        try {
+            ApiResponse< DrawingObjectResponse > resp = insertDrawingObjectByReferenceWithHttpInfo(request);
+            return resp.getData();
+        }
+        catch (ApiException ex) {
+            if (ex.getCode() == apiClient.getNotAuthCode()) {
+                apiClient.requestToken();
+                ApiResponse< DrawingObjectResponse > resp = insertDrawingObjectByReferenceWithHttpInfo(request);
+                return resp.getData();
+            }
+            throw ex;
+        }
+    }
+
+    /**
+     * Inserts a new DrawingObject to the document node. The image is passed by reference:
+     * a storage path in the document folder or its subfolders, an HTTP(S) URL, or a request part.
+     * @param request Request object
+     * @return ApiResponse< DrawingObjectResponse >;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @throws IOException If fail to serialize the request body object
+     */
+    private ApiResponse< DrawingObjectResponse > insertDrawingObjectByReferenceWithHttpInfo(InsertDrawingObjectByReferenceRequest request) throws ApiException, MessagingException, IOException {
+        com.squareup.okhttp.Call call = insertDrawingObjectByReferenceValidateBeforeCall(request, null, null);
+        return apiClient.execute(call, request);
+    }
+
+    /**
+     * Inserts a new DrawingObject to the document node. The image is passed by reference:
+     * a storage path in the document folder or its subfolders, an HTTP(S) URL, or a request part. (asynchronously)
+     * @param request Request object
+     * @param callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @throws IOException If fail to serialize the request body object
+     */
+    public com.squareup.okhttp.Call insertDrawingObjectByReferenceAsync(InsertDrawingObjectByReferenceRequest request, final ApiCallback< DrawingObjectResponse > callback) throws ApiException, MessagingException, IOException {
+
+        ProgressResponseBody.ProgressListener progressListener = null;
+        ProgressRequestBody.ProgressRequestListener progressRequestListener = null;
+
+        if (callback != null) {
+            progressListener = new ProgressResponseBody.ProgressListener() {
+                @Override
+                public void update(long bytesRead, long contentLength, boolean done) {
+                    callback.onDownloadProgress(bytesRead, contentLength, done);
+                }
+            };
+
+            progressRequestListener = new ProgressRequestBody.ProgressRequestListener() {
+                @Override
+                public void onRequestProgress(long bytesWritten, long contentLength, boolean done) {
+                    callback.onUploadProgress(bytesWritten, contentLength, done);
+                }
+            };
+        }
+
+        com.squareup.okhttp.Call call = insertDrawingObjectByReferenceValidateBeforeCall(request, progressListener, progressRequestListener);
+        apiClient.executeAsync(call, request, callback);
+        return call;
+    }
+
+    @SuppressWarnings("rawtypes")
+    private com.squareup.okhttp.Call insertDrawingObjectByReferenceOnlineValidateBeforeCall(InsertDrawingObjectByReferenceOnlineRequest request, final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException, IOException {
+        return apiClient.buildCall(request.buildHttpRequest(apiClient, progressListener, progressRequestListener, true));
+    }
+
+    /**
+     * Inserts a new DrawingObject to the document node. The image is passed by reference:
+     * a storage path in the document folder or its subfolders, an HTTP(S) URL, or a request part.
+     * @param request Request object
+     * @return InsertDrawingObjectByReferenceOnlineResponse
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @throws IOException If fail to serialize the request body object
+     */
+    public InsertDrawingObjectByReferenceOnlineResponse insertDrawingObjectByReferenceOnline(InsertDrawingObjectByReferenceOnlineRequest request) throws ApiException, MessagingException, IOException {
+        try {
+            ApiResponse< InsertDrawingObjectByReferenceOnlineResponse > resp = insertDrawingObjectByReferenceOnlineWithHttpInfo(request);
+            return resp.getData();
+        }
+        catch (ApiException ex) {
+            if (ex.getCode() == apiClient.getNotAuthCode()) {
+                apiClient.requestToken();
+                ApiResponse< InsertDrawingObjectByReferenceOnlineResponse > resp = insertDrawingObjectByReferenceOnlineWithHttpInfo(request);
+                return resp.getData();
+            }
+            throw ex;
+        }
+    }
+
+    /**
+     * Inserts a new DrawingObject to the document node. The image is passed by reference:
+     * a storage path in the document folder or its subfolders, an HTTP(S) URL, or a request part.
+     * @param request Request object
+     * @return ApiResponse< InsertDrawingObjectByReferenceOnlineResponse >;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @throws IOException If fail to serialize the request body object
+     */
+    private ApiResponse< InsertDrawingObjectByReferenceOnlineResponse > insertDrawingObjectByReferenceOnlineWithHttpInfo(InsertDrawingObjectByReferenceOnlineRequest request) throws ApiException, MessagingException, IOException {
+        com.squareup.okhttp.Call call = insertDrawingObjectByReferenceOnlineValidateBeforeCall(request, null, null);
+        return apiClient.execute(call, request);
+    }
+
+    /**
+     * Inserts a new DrawingObject to the document node. The image is passed by reference:
+     * a storage path in the document folder or its subfolders, an HTTP(S) URL, or a request part. (asynchronously)
+     * @param request Request object
+     * @param callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @throws IOException If fail to serialize the request body object
+     */
+    public com.squareup.okhttp.Call insertDrawingObjectByReferenceOnlineAsync(InsertDrawingObjectByReferenceOnlineRequest request, final ApiCallback< InsertDrawingObjectByReferenceOnlineResponse > callback) throws ApiException, MessagingException, IOException {
+
+        ProgressResponseBody.ProgressListener progressListener = null;
+        ProgressRequestBody.ProgressRequestListener progressRequestListener = null;
+
+        if (callback != null) {
+            progressListener = new ProgressResponseBody.ProgressListener() {
+                @Override
+                public void update(long bytesRead, long contentLength, boolean done) {
+                    callback.onDownloadProgress(bytesRead, contentLength, done);
+                }
+            };
+
+            progressRequestListener = new ProgressRequestBody.ProgressRequestListener() {
+                @Override
+                public void onRequestProgress(long bytesWritten, long contentLength, boolean done) {
+                    callback.onUploadProgress(bytesWritten, contentLength, done);
+                }
+            };
+        }
+
+        com.squareup.okhttp.Call call = insertDrawingObjectByReferenceOnlineValidateBeforeCall(request, progressListener, progressRequestListener);
         apiClient.executeAsync(call, request, callback);
         return call;
     }

@@ -311,7 +311,7 @@ public class CompareDocumentOnlineRequest implements RequestIfc {
     public CompareDocumentOnlineResponse deserializeResponse(ApiClient apiClient, Response response) throws ApiException, MessagingException, IOException {
         MimeMultipart multipart = apiClient.getMultipartFromResponse(response);
         return new CompareDocumentOnlineResponse(
-            (DocumentResponse) apiClient.parseModel(apiClient.findBodyPartInMultipart("Model", multipart), DocumentResponse.class),
+            (CompareDocumentResponse) apiClient.parseModel(apiClient.findBodyPartInMultipart("Model", multipart), CompareDocumentResponse.class),
             apiClient.parseFilesCollection(apiClient.findBodyPartInMultipart("Document", multipart))
         );
     }

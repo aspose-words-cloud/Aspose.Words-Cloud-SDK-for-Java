@@ -35,9 +35,9 @@ import java.util.Map;
  */
 public class CompareDocumentOnlineResponse implements IMultipartResponse {
     /*
-     * The REST response with a document description.
+     * The REST response with a description of the document produced by the comparison.
      */
-    private DocumentResponse model;
+    private CompareDocumentResponse model;
 
     /*
      * The document after modification.
@@ -55,22 +55,22 @@ public class CompareDocumentOnlineResponse implements IMultipartResponse {
      /*
      * Initializes a new instance of the CompareDocumentOnlineResponse class.
      */
-    public CompareDocumentOnlineResponse(DocumentResponse model, Map<String, byte[]> document) {
+    public CompareDocumentOnlineResponse(CompareDocumentResponse model, Map<String, byte[]> document) {
         this.model = model;
         this.document = document;
     }
 
     /*
-     * Gets The REST response with a document description.
+     * Gets The REST response with a description of the document produced by the comparison.
      */
-    public DocumentResponse getModel() {
+    public CompareDocumentResponse getModel() {
         return this.model;
     }
 
     /*
-     * Sets The REST response with a document description.
+     * Sets The REST response with a description of the document produced by the comparison.
      */
-    public void setModel(DocumentResponse value) {
+    public void setModel(CompareDocumentResponse value) {
         this.model = value;
     }
 
