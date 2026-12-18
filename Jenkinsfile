@@ -35,7 +35,7 @@ def runtests(directory)
             }
             
             if (needToBuild) {
-                docker.image('maven').inside{
+                docker.image('maven').inside("--entrypoint=''"){
                     withEnv([
                     /* Override the local repository to avoid: Could not create local
                      * repository at /.m2/repository
@@ -47,12 +47,12 @@ def runtests(directory)
                     'HOME=.',
                     ]) {
                     stage('build'){
-                        sh "mvn compile"
+                        sh "mvn -B -ntp compile"
                     }
                 
                     stage('tests'){
                         try{
-                            sh "mvn test"
+                            sh "mvn -B -ntp test"
                         } finally{
                             junit 'target/surefire-reports/*.xml'
                         }
@@ -63,7 +63,7 @@ def runtests(directory)
                     }
                     
                     stage('clean-compiled'){
-                        sh "rm -rf %s"
+                        sh "rm -rf target .m2"
                     }
                     }
                 }  
