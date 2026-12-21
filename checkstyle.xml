@@ -11,6 +11,10 @@
         <property name="eachLine" value="false"/>
     </module>
 
+    <property name="tabWidth" value="4"/>
+    <module name="LineLength">
+        <property name="max" value="1100"/>
+    </module>
     <module name="TreeWalker">
         <module name="ClassTypeParameterName"/>
         <module name="ConstantName"/>
@@ -34,10 +38,6 @@
         <module name="VariableDeclarationUsageDistance">
             <property name="allowedDistance" value="30"/>
         </module>
-        <property name="tabWidth" value="4"/>
-	    <module name="LineLength">
-		    <property name="max" value="1100"/>
-	    </module>
         <module name="LeftCurly"/>
         <module name="NeedBraces">
             <property name="tokens" value="LAMBDA"/>

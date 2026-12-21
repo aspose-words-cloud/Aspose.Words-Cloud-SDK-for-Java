@@ -35,7 +35,7 @@ def runtests(directory)
             }
             
             if (needToBuild) {
-                docker.image('maven').inside("--entrypoint=''"){
+                docker.image('maven:3.9-eclipse-temurin-8').inside("--entrypoint=''"){
                     withEnv([
                     /* Override the local repository to avoid: Could not create local
                      * repository at /.m2/repository
