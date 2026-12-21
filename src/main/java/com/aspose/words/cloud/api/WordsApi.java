@@ -357,12 +357,12 @@ public class WordsApi implements EncryptorFactory {
         com.squareup.okhttp.Call call = appendDocumentJobValidateBeforeCall(request, progressListener, progressRequestListener);
         apiClient.executeAsync(call, request, new ApiCallback< JobInfo >() {
             @Override
-            public void onFailure(ApiException e, int statusCode, Map responseHeaders) {
+            public void onFailure(ApiException e, int statusCode, Map<String, List<String>> responseHeaders) {
                 callback.onFailure(e, statusCode, responseHeaders);
             }
 
             @Override
-            public void onSuccess(JobInfo result, int statusCode, Map responseHeaders) {
+            public void onSuccess(JobInfo result, int statusCode, Map<String, List<String>> responseHeaders) {
                 callback.onSuccess(new JobHandler< DocumentResponse >(apiClient, request.getOriginalRequest(), result), statusCode, responseHeaders);
             }
 
@@ -523,12 +523,12 @@ public class WordsApi implements EncryptorFactory {
         com.squareup.okhttp.Call call = appendDocumentOnlineJobValidateBeforeCall(request, progressListener, progressRequestListener);
         apiClient.executeAsync(call, request, new ApiCallback< JobInfo >() {
             @Override
-            public void onFailure(ApiException e, int statusCode, Map responseHeaders) {
+            public void onFailure(ApiException e, int statusCode, Map<String, List<String>> responseHeaders) {
                 callback.onFailure(e, statusCode, responseHeaders);
             }
 
             @Override
-            public void onSuccess(JobInfo result, int statusCode, Map responseHeaders) {
+            public void onSuccess(JobInfo result, int statusCode, Map<String, List<String>> responseHeaders) {
                 callback.onSuccess(new JobHandler< AppendDocumentOnlineResponse >(apiClient, request.getOriginalRequest(), result), statusCode, responseHeaders);
             }
 
@@ -1279,12 +1279,12 @@ public class WordsApi implements EncryptorFactory {
         com.squareup.okhttp.Call call = convertDocumentJobValidateBeforeCall(request, progressListener, progressRequestListener);
         apiClient.executeAsync(call, request, new ApiCallback< JobInfo >() {
             @Override
-            public void onFailure(ApiException e, int statusCode, Map responseHeaders) {
+            public void onFailure(ApiException e, int statusCode, Map<String, List<String>> responseHeaders) {
                 callback.onFailure(e, statusCode, responseHeaders);
             }
 
             @Override
-            public void onSuccess(JobInfo result, int statusCode, Map responseHeaders) {
+            public void onSuccess(JobInfo result, int statusCode, Map<String, List<String>> responseHeaders) {
                 callback.onSuccess(new JobHandler< byte[] >(apiClient, request.getOriginalRequest(), result), statusCode, responseHeaders);
             }
 
@@ -6629,12 +6629,12 @@ public class WordsApi implements EncryptorFactory {
         com.squareup.okhttp.Call call = executeMailMergeJobValidateBeforeCall(request, progressListener, progressRequestListener);
         apiClient.executeAsync(call, request, new ApiCallback< JobInfo >() {
             @Override
-            public void onFailure(ApiException e, int statusCode, Map responseHeaders) {
+            public void onFailure(ApiException e, int statusCode, Map<String, List<String>> responseHeaders) {
                 callback.onFailure(e, statusCode, responseHeaders);
             }
 
             @Override
-            public void onSuccess(JobInfo result, int statusCode, Map responseHeaders) {
+            public void onSuccess(JobInfo result, int statusCode, Map<String, List<String>> responseHeaders) {
                 callback.onSuccess(new JobHandler< DocumentResponse >(apiClient, request.getOriginalRequest(), result), statusCode, responseHeaders);
             }
 
@@ -6795,12 +6795,12 @@ public class WordsApi implements EncryptorFactory {
         com.squareup.okhttp.Call call = executeMailMergeOnlineJobValidateBeforeCall(request, progressListener, progressRequestListener);
         apiClient.executeAsync(call, request, new ApiCallback< JobInfo >() {
             @Override
-            public void onFailure(ApiException e, int statusCode, Map responseHeaders) {
+            public void onFailure(ApiException e, int statusCode, Map<String, List<String>> responseHeaders) {
                 callback.onFailure(e, statusCode, responseHeaders);
             }
 
             @Override
-            public void onSuccess(JobInfo result, int statusCode, Map responseHeaders) {
+            public void onSuccess(JobInfo result, int statusCode, Map<String, List<String>> responseHeaders) {
                 callback.onSuccess(new JobHandler< byte[] >(apiClient, request.getOriginalRequest(), result), statusCode, responseHeaders);
             }
 
@@ -22294,12 +22294,12 @@ public class WordsApi implements EncryptorFactory {
         com.squareup.okhttp.Call call = splitDocumentJobValidateBeforeCall(request, progressListener, progressRequestListener);
         apiClient.executeAsync(call, request, new ApiCallback< JobInfo >() {
             @Override
-            public void onFailure(ApiException e, int statusCode, Map responseHeaders) {
+            public void onFailure(ApiException e, int statusCode, Map<String, List<String>> responseHeaders) {
                 callback.onFailure(e, statusCode, responseHeaders);
             }
 
             @Override
-            public void onSuccess(JobInfo result, int statusCode, Map responseHeaders) {
+            public void onSuccess(JobInfo result, int statusCode, Map<String, List<String>> responseHeaders) {
                 callback.onSuccess(new JobHandler< SplitDocumentResponse >(apiClient, request.getOriginalRequest(), result), statusCode, responseHeaders);
             }
 
@@ -22460,12 +22460,12 @@ public class WordsApi implements EncryptorFactory {
         com.squareup.okhttp.Call call = splitDocumentOnlineJobValidateBeforeCall(request, progressListener, progressRequestListener);
         apiClient.executeAsync(call, request, new ApiCallback< JobInfo >() {
             @Override
-            public void onFailure(ApiException e, int statusCode, Map responseHeaders) {
+            public void onFailure(ApiException e, int statusCode, Map<String, List<String>> responseHeaders) {
                 callback.onFailure(e, statusCode, responseHeaders);
             }
 
             @Override
-            public void onSuccess(JobInfo result, int statusCode, Map responseHeaders) {
+            public void onSuccess(JobInfo result, int statusCode, Map<String, List<String>> responseHeaders) {
                 callback.onSuccess(new JobHandler< SplitDocumentOnlineResponse >(apiClient, request.getOriginalRequest(), result), statusCode, responseHeaders);
             }
 

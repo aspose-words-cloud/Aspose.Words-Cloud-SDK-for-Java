@@ -483,7 +483,7 @@ public class ApiClient {
      * @param value The value of the parameter.
      * @return A list of {@code Pair} objects.
      */
-    public List<Pair> parameterToPairs(String collectionFormat, String name, Collection value) {
+    public List<Pair> parameterToPairs(String collectionFormat, String name, Collection<?> value) {
         List<Pair> params = new ArrayList<Pair>();
 
         // preconditions
@@ -770,6 +770,7 @@ public class ApiClient {
      *   fail to deserialize the response body
      * @return Type
      */
+    @SuppressWarnings("unchecked")
     public <T> T handleResponse(RequestIfc request, Response response) throws ApiException {
         if (response.isSuccessful()) {
             try {

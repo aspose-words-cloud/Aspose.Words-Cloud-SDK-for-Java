@@ -86,7 +86,7 @@ public class ApiException extends Exception {
 
     private void setInnerError() {
         if (!responseBody.contains("Error") || !responseBody.startsWith("{")) return;
-        JsonElement elem = new JsonParser().parse(responseBody);
+        JsonElement elem = JsonParser.parseString(responseBody);
         this.innerError = new JSON().deserialize(
                 elem.getAsJsonObject().get("Error").toString(),
                 ApiError.class);
