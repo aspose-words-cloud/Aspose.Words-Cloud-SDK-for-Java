@@ -28,7 +28,7 @@
 package com.aspose.words.cloud.model.requests;
 
 import com.aspose.words.cloud.*;
-import com.squareup.okhttp.Request;
+import okhttp3.Request;
 
 import java.io.*;
 

@@ -29,7 +29,7 @@ package com.aspose.words.cloud.auth;
 
 import com.aspose.words.cloud.Pair;
 
-import com.squareup.okhttp.Credentials;
+import okhttp3.Credentials;
 
 import java.util.Map;
 import java.util.List;

@@ -29,8 +29,8 @@ package com.aspose.words.cloud;
 
 import com.aspose.words.cloud.model.*;
 import com.aspose.words.cloud.model.requests.*;
-import com.squareup.okhttp.*;
-import com.squareup.okhttp.internal.http.HttpMethod;
+import okhttp3.*;
+import okhttp3.internal.http.HttpMethod;
 import okio.BufferedSink;
 import okio.Okio;
 import org.threeten.bp.LocalDate;
@@ -91,8 +91,23 @@ public class ApiClient {
      * Constructor for ApiClient
      */
     public ApiClient() {
-        httpClient = new OkHttpClient();
-        httpClient.setProtocols(Arrays.asList(Protocol.HTTP_1_1));
+        httpClient = new OkHttpClient.Builder()
+            .protocols(Arrays.asList(Protocol.HTTP_1_1))
+            .addNetworkInterceptor(new Interceptor() {
+                @Override
+                public Response intercept(Interceptor.Chain chain) throws IOException {
+                    Response originalResponse = chain.proceed(chain.request());
+                    ProgressResponseBody.ProgressListener progressListener = chain.request().tag(ProgressResponseBody.ProgressListener.class);
+                    if (progressListener == null || originalResponse.body() == null) {
+                        return originalResponse;
+                    }
+
+                    return originalResponse.newBuilder()
+                        .body(new ProgressResponseBody(originalResponse.body(), progressListener))
+                        .build();
+                }
+            })
+            .build();
 
         json = new JSON();
 
@@ -344,10 +359,12 @@ public class ApiClient {
         if (debugging != this.debugging) {
             if (debugging) {
                 loggingInterceptor = new ApiLoggingInterceptor();
-                httpClient.interceptors().add(loggingInterceptor);
+                httpClient = httpClient.newBuilder().addInterceptor(loggingInterceptor).build();
             } 
             else {
-                httpClient.interceptors().remove(loggingInterceptor);
+                OkHttpClient.Builder builder = httpClient.newBuilder();
+                builder.interceptors().remove(loggingInterceptor);
+                httpClient = builder.build();
                 loggingInterceptor = null;
             }
         }
@@ -361,7 +378,7 @@ public class ApiClient {
      * @return Timeout in seconds
      */
     public int getConnectTimeout() {
-        return httpClient.getConnectTimeout();
+        return httpClient.connectTimeoutMillis();
     }
 
     /**
@@ -373,7 +390,7 @@ public class ApiClient {
      * @return Api client
      */
     public ApiClient setConnectTimeout(int connectionTimeout) {
-        httpClient.setConnectTimeout(connectionTimeout, TimeUnit.SECONDS);
+        httpClient = httpClient.newBuilder().connectTimeout(connectionTimeout, TimeUnit.SECONDS).build();
         return this;
     }
 
@@ -383,7 +400,7 @@ public class ApiClient {
      * @return Timeout in seconds
      */
     public int getReadTimeout() {
-        return httpClient.getReadTimeout();
+        return httpClient.readTimeoutMillis();
     }
 
     /**
@@ -395,7 +412,7 @@ public class ApiClient {
      * @return Api client
      */
     public ApiClient setReadTimeout(int readTimeout) {
-        httpClient.setReadTimeout(readTimeout, TimeUnit.SECONDS);
+        httpClient = httpClient.newBuilder().readTimeout(readTimeout, TimeUnit.SECONDS).build();
         return this;
     }
 
@@ -405,7 +422,7 @@ public class ApiClient {
      * @return Timeout in seconds
      */
     public int getWriteTimeout() {
-        return httpClient.getWriteTimeout();
+        return httpClient.writeTimeoutMillis();
     }
 
     /**
@@ -417,7 +434,7 @@ public class ApiClient {
      * @return Api client
      */
     public ApiClient setWriteTimeout(int writeTimeout) {
-        httpClient.setWriteTimeout(writeTimeout, TimeUnit.SECONDS);
+        httpClient = httpClient.newBuilder().writeTimeout(writeTimeout, TimeUnit.SECONDS).build();
         return this;
     }
 
@@ -741,12 +758,12 @@ public class ApiClient {
     public <T> void executeAsync(Call call, RequestIfc request, final ApiCallback<T> callback) {
         call.enqueue(new Callback() {
             @Override
-            public void onFailure(Request request, IOException e) {
+            public void onFailure(Call call, IOException e) {
                 callback.onFailure(new ApiException(e), 0, null);
             }
 
             @Override
-            public void onResponse(Response response) throws IOException {
+            public void onResponse(Call call, Response response) throws IOException {
                 T result;
                 try {
                     result = (T) handleResponse(request, response);
@@ -952,7 +969,7 @@ public class ApiClient {
      * @return RequestBody
      */
     public RequestBody buildRequestBodyFormEncoding(Map<String, Object> formParams) {
-        FormEncodingBuilder formBuilder  = new FormEncodingBuilder();
+        FormBody.Builder formBuilder = new FormBody.Builder();
         for (Entry<String, Object> param : formParams.entrySet()) {
             formBuilder.add(param.getKey(), parameterToString(param.getValue()));
         }
@@ -971,7 +988,7 @@ public class ApiClient {
      * @return RequestBody
      */
     public RequestBody buildRequestBodyMultipart(Map<String, Object> formParams, List<FileReference> fileParams, String boundary) throws IOException, ApiException {
-        MultipartBuilder mpBuilder = new MultipartBuilder(boundary).type(MultipartBuilder.FORM);
+        MultipartBody.Builder mpBuilder = new MultipartBody.Builder(boundary).setType(MultipartBody.FORM);
         if (formParams.isEmpty()) {
             Headers partHeaders = Headers.of("Content-Disposition", "form-data");
             mpBuilder.addPart(partHeaders, RequestBody.create(MediaType.parse("none"), new byte[] {}));
@@ -1014,7 +1031,7 @@ public class ApiClient {
      */
     public void requestToken() throws ApiException {
         try {
-            RequestBody requestBody = new FormEncodingBuilder()
+            RequestBody requestBody = new FormBody.Builder()
                     .addEncoded("grant_type", "client_credentials")
                     .addEncoded("client_id", getClientId())
                     .addEncoded("client_secret", getClientSecret())
@@ -1069,7 +1086,7 @@ public class ApiClient {
      */
     public Request buildBatchRequest(BatchPartRequest[] requests, Boolean displayIntermediateResults) throws ApiException, IOException {
         Headers multipartHeaders = Headers.of("Content-Disposition", "form-data");
-        MultipartBuilder builder = new MultipartBuilder().type(MultipartBuilder.FORM);
+        MultipartBody.Builder builder = new MultipartBody.Builder().setType(MultipartBody.FORM);
         for (BatchPartRequest request : requests) {
             builder.addPart(multipartHeaders, new ChildRequestContent(this, request, basePath + "/words/"));
         }
@@ -1252,7 +1269,7 @@ public class ApiClient {
                 responseBody = ResponseBody.create(MediaType.parse(headers.get("Content-Type")), responseBytes);
             }
 
-            Response response = new Response.Builder().request(sysRequest).protocol(Protocol.HTTP_1_1).code(responseCode).headers(headers).body(responseBody).build();
+            Response response = new Response.Builder().request(sysRequest).protocol(Protocol.HTTP_1_1).code(responseCode).message("").headers(headers).body(responseBody).build();
             return apiRequest.deserializeResponse(this, response);
         }
         catch (Exception e) {
@@ -1298,7 +1315,7 @@ public class ApiClient {
             }
 
             Request sysRequest = apiRequest.buildHttpRequest(this, null, null, false);
-            Response response = new Response.Builder().request(sysRequest).protocol(Protocol.HTTP_1_1).code(responseCode).headers(headers).body(responseBody).build();
+            Response response = new Response.Builder().request(sysRequest).protocol(Protocol.HTTP_1_1).code(responseCode).message("").headers(headers).body(responseBody).build();
             if (response.isSuccessful()) {
                 return apiRequest.deserializeResponse(this, response);
             }

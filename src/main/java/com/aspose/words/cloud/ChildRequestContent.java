@@ -28,9 +28,9 @@
 package com.aspose.words.cloud;
 
 import com.aspose.words.cloud.model.requests.*;
-import com.squareup.okhttp.MediaType;
-import com.squareup.okhttp.Request;
-import com.squareup.okhttp.RequestBody;
+import okhttp3.MediaType;
+import okhttp3.Request;
+import okhttp3.RequestBody;
 import okio.BufferedSink;
 
 import java.io.IOException;
@@ -65,7 +65,7 @@ public class ChildRequestContent extends RequestBody {
 
         bufferedSink.writeUtf8(httpRequest.method());
         bufferedSink.writeUtf8(" ");
-        bufferedSink.writeUtf8(baseUri.relativize(httpRequest.uri()).toString());
+        bufferedSink.writeUtf8(baseUri.relativize(httpRequest.url().uri()).toString());
         bufferedSink.writeUtf8(" ");
         bufferedSink.writeUtf8(CRLF);
 

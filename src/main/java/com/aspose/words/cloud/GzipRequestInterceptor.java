@@ -27,7 +27,7 @@
 
 package com.aspose.words.cloud;
 
-import com.squareup.okhttp.*;
+import okhttp3.*;
 import okio.Buffer;
 import okio.BufferedSink;
 import okio.GzipSink;

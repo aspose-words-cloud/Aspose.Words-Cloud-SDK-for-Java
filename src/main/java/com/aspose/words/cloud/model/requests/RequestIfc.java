@@ -29,7 +29,7 @@ package com.aspose.words.cloud.model.requests;
 
 import com.aspose.words.cloud.*;
 import jakarta.mail.MessagingException;
-import com.squareup.okhttp.*;
+import okhttp3.*;
 import java.io.*;
 import java.lang.reflect.Type;
 
